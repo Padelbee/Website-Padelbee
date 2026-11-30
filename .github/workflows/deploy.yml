@@ -1,8 +1,18 @@
+# Baut das Image der Website in Padelbees eigener Registry (ghcr.io/padelbee/website-padelbee).
+#   Push auf main    -> Tag <commit-sha> (+ latest). Argo CD Image Updater im devvibe-Cluster
+#                       erkennt den neuen Tag und rollt ihn auf padelbee.de aus.
+#   Push auf staging -> Tag staging-<commit-sha>. Nur Testbuild, wird NICHT ausgerollt
+#                       (Vorschau läuft weiter auf padelbeedev.devvibe.io).
+# Kein Cluster-Zugang in diesem Repo nötig, nur der normale GITHUB_TOKEN.
 name: Build & Push Image
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -10,6 +20,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    env:
+      IMAGE: ghcr.io/padelbee/website-padelbee
     steps:
       - uses: actions/checkout@v4
 
@@ -21,11 +33,21 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Tags festlegen
+        id: tags
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            echo "tags=${IMAGE}:${GITHUB_SHA},${IMAGE}:latest" >> "$GITHUB_OUTPUT"
+          else
+            echo "tags=${IMAGE}:staging-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           platforms: linux/amd64
-          tags: |
-            ghcr.io/matthiasruf1337/padelbee:latest
-            ghcr.io/matthiasruf1337/padelbee:${{ github.sha }}
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
