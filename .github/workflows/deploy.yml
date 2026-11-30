@@ -1,14 +1,15 @@
 # Baut das Image der Website in Padelbees eigener Registry (ghcr.io/padelbee/website-padelbee).
-#   Push auf main    -> Tag <commit-sha> (+ latest). Argo CD Image Updater im devvibe-Cluster
+#   Push auf live    -> Tag <commit-sha> (+ latest). Argo CD Image Updater im devvibe-Cluster
 #                       erkennt den neuen Tag und rollt ihn auf padelbee.de aus.
 #   Push auf staging -> Tag staging-<commit-sha>. Nur Testbuild, wird NICHT ausgerollt
 #                       (Vorschau läuft weiter auf padelbeedev.devvibe.io).
+# main bleibt Martins ursprünglicher Entwurf (GitHub Pages) und wird hier nicht gebaut.
 # Kein Cluster-Zugang in diesem Repo nötig, nur der normale GITHUB_TOKEN.
 name: Build & Push Image
 
 on:
   push:
-    branches: [main, staging]
+    branches: [live, staging]
 
 concurrency:
   group: image-${{ github.ref }}
@@ -36,7 +37,7 @@ jobs:
       - name: Tags festlegen
         id: tags
         run: |
-          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+          if [ "${GITHUB_REF_NAME}" = "live" ]; then
             echo "tags=${IMAGE}:${GITHUB_SHA},${IMAGE}:latest" >> "$GITHUB_OUTPUT"
           else
             echo "tags=${IMAGE}:staging-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"

@@ -33,7 +33,7 @@ In Claude Code:
 - Am Ende der Session schreibt Claude den Stand nach HQ (so steht es in den Regeln des Plugins).
 
 ### Regeln
-- **Nur Zweig `staging`, nie `main`.** `main` gehört Martin (sein ursprünglicher Entwurf, daraus baut GitHub Pages).
+- **Nur Zweig `staging`, nie `main` oder `live`.** `main` gehört Martin (sein ursprünglicher Entwurf, daraus baut GitHub Pages). `live` ist padelbee.de: Jeder Push dort baut ein Image und geht automatisch online. Nach `live` übernimmt nur Matthias (PR von `staging`).
 - Das Repo ist **öffentlich**: keine Passwörter, Schlüssel oder Zugangsdaten in Dateien oder Commits.
 - Vor jeder Arbeit `git pull`, nach jeder Arbeit `git push`.
 
