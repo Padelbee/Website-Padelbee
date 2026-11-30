@@ -1,7 +1,7 @@
 # Padelbee-Website (padelbee.de)
 
 Lies zuerst `ANLEITUNG.md`. Für jede Unterseite gelten außerdem die Design- und Qualitätsregeln in `DESIGN-REGELN.md` (vor dem Bauen lesen, vor dem Zeigen die Prüfliste abarbeiten). Kurzfassung für Claude Code:
-- Repo Padelbee/Website-Padelbee (öffentlich!). Arbeite nur auf dem Zweig `staging`, nie auf `main` (Martins Entwurf, GitHub Pages) und nie auf `live` (= padelbee.de, jeder Push geht automatisch online; nur Matthias per PR). Kein Force-Push. Keine Passwörter, Schlüssel oder Zugangsdaten committen.
+- Repo Padelbee/Website-Padelbee (öffentlich!). Arbeite nur auf dem Zweig `staging`, nie auf `main` (Martins Entwurf, GitHub Pages) Online stellen: `git push origin staging:live` (jeder Push auf `live` geht nach wenigen Minuten auf padelbee.de, vorher auf padelbeedev prüfen). Kein Force-Push. Keine Passwörter, Schlüssel oder Zugangsdaten committen.
 - Seiten: PHP-Dateien im Hauptordner mit `tc_page_start()` / `tc_page_end()` aus `inc/tc/layout.php`; Vorbild `courts.php`.
 - Jede Seite: eigener Title und Meta-Description, genau eine `<h1>`, JSON-LD über `inc/tc/schema.php`, URLs der alten Seite nie ändern.
 - Tracking (GA4, CCM19, HubSpot) kommt aus dem Layout und bleibt drin.

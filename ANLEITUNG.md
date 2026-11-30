@@ -33,7 +33,8 @@ In Claude Code:
 - Am Ende der Session schreibt Claude den Stand nach HQ (so steht es in den Regeln des Plugins).
 
 ### Regeln
-- **Nur Zweig `staging`, nie `main` oder `live`.** `main` gehört Martin (sein ursprünglicher Entwurf, daraus baut GitHub Pages). `live` ist padelbee.de: Jeder Push dort baut ein Image und geht automatisch online. Nach `live` übernimmt nur Matthias (PR von `staging`).
+- **Gearbeitet wird auf `staging`, nie auf `main`.** `main` gehört Martin (sein ursprünglicher Entwurf, daraus baut GitHub Pages).
+- **Online stellen:** `staging` nach `live` pushen (`git push origin staging:live`). Jeder Push auf `live` baut ein Image und ist nach wenigen Minuten auf padelbee.de. Das darf jeder, vorher auf padelbeedev.devvibe.io anschauen.
 - Das Repo ist **öffentlich**: keine Passwörter, Schlüssel oder Zugangsdaten in Dateien oder Commits.
 - Vor jeder Arbeit `git pull`, nach jeder Arbeit `git push`.
 
