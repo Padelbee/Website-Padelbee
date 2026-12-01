@@ -11,11 +11,9 @@ $team = [
     ['Christian Bonk', 'Padelexperte · Padelcoach', '/images/team/christian.jpg'],
     ['Philipp Kamp', 'Sales Manager', '/media/team/philipp.jpg'],
 ];
-// Partner aus dem Netzwerk (bisher auf /team, nicht auf Folie 7; mit Martin klären)
+// Partner aus dem Netzwerk (Oliver Scheck-Poturicek und Sebastien Collinet auf Wunsch von Martin entfernt, DEV-1822)
 $netzwerk = [
-    ['Oliver Scheck-Poturicek', 'Scheck Club', 'Betreiber unserer Referenzanlage', '/images/team/oliver.png'],
     ['Gerrit Molineus', 'Gabriel Realestate', 'M.Sc. Architekt · Projektentwicklung', '/images/team/gerrit.png'],
-    ['Sebastien Collinet', 'Padelbee', 'Projektleiter NRW', '/images/team/SEBASTIEN.png'],
 ];
 $initials = fn(string $n) => implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(explode(' ', $n), 0, 2)));
 tc_page_start([
@@ -64,7 +62,7 @@ tc_page_start([
     <p class="label">Unser Netzwerk</p>
     <h2 class="reveal">Starkes <span class="hl">Partnernetzwerk.</span></h2>
     <p class="lead">Wir arbeiten mit spezialisierten Architekturbüros für ganz Deutschland, effizient und schnell. Dazu kommt ein starkes Netzwerk aus <a href="/partner">Fachfirmen und Lieferanten</a> im Bau und für den Betrieb.</p>
-    <div class="cards c3">
+    <div class="cards c4">
 <?php foreach ($netzwerk as $p): ?>
       <article class="card reveal"><figure class="vimg" style="aspect-ratio:1/1"><img src="<?= $p[3] ?>" alt="<?= tc_h($p[0]) ?>, <?= tc_h($p[1]) ?>" loading="lazy" style="object-position:center 25%"></figure><div class="k"><?= tc_h($p[1]) ?></div><h3 data-type><?= tc_h($p[0]) ?></h3><p><?= tc_h($p[2]) ?></p></article>
 <?php endforeach; ?>
