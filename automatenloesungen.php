@@ -1,9 +1,9 @@
 <?php
 require __DIR__ . '/inc/tc/layout.php';
 $automaten = [
-    ['Padel Premium 12 Fach', 'Sportogo', '4490', '/media/automaten/sportogo-x1.webp', 'padel-premium-12'],
-    ['Padel Premium 24 Fach', 'Sportogo', '6490', '/media/automaten/sportogo-x2.webp', 'padel-premium-24'],
-    ['Padel Premium 36 Fach', 'Sportogo', '8490', '/media/automaten/sportogo-x3.webp', 'padel-premium-36'],
+    ['Padel X1', 'Sportogo', '4490', '/media/automaten/sportogo-x1.webp', 'padel-premium-12'],
+    ['Padel X2', 'Sportogo', '6490', '/media/automaten/sportogo-x2.webp', 'padel-premium-24'],
+    ['Padel X3', 'Sportogo', '8490', '/media/automaten/sportogo-x3.webp', 'padel-premium-36'],
     ['RentalBOX S', 'Pure Vending', '5190', '/media/automaten/rentalbox.webp', 'rentalbox'],
     ['Racx IQ + Payx 8', 'Zuply', '8483', '/media/automaten/zuply_racx.jpg', 'racx-iq'],
     ['Padel Ball Premium', 'Sportogo', '3500', null, 'padel-ball-premium'],
@@ -15,7 +15,7 @@ $automaten = [
 ];
 $automatenFaq = [
     ['frage' => 'Wie funktioniert ein Schläger-Verleihautomat?', 'antwort' => 'Ein Verleihautomat gibt Schläger ohne Personal aus, in vier Schritten. Deine Spieler wählen am Touchscreen oder per App, bezahlen bargeldlos mit Karte, Apple Pay, Google Pay oder PayPal und hinterlegen eine Kaution. Dann öffnet sich das richtige Fach automatisch. Nach dem Spiel kommt der Schläger zurück ins Fach und die Kaution wird freigegeben. Details in <a href="/blog">Schläger leihen ohne Personal</a>.'],
-    ['frage' => 'Was kostet ein Padel-Automat?', 'antwort' => 'Unsere elf Automaten kosten zwischen 3.500 € und 19.180 € netto. Der Ballautomat Padel Ball Premium startet bei 3.500 €, der Verleihautomat Padel Premium 12 bei 4.490 € plus 49 € Grundgebühr im Monat. Die RentalBOX gibt es ab 5.190 €. Bei einigen Modellen kommt eine monatliche Grundgebühr dazu. Alle Preise sind netto, Stand 12/2026.'],
+    ['frage' => 'Was kostet ein Padel-Automat?', 'antwort' => 'Unsere elf Automaten kosten zwischen 3.500 € und 19.180 € netto. Der Ballautomat Padel Ball Premium startet bei 3.500 €, der Verleihautomat Padel X1 mit 12 Fächern bei 4.490 € plus 49 € Grundgebühr im Monat. Die RentalBOX gibt es ab 5.190 €. Bei einigen Modellen kommt eine monatliche Grundgebühr dazu. Alle Preise sind netto, Stand 12/2026.'],
     ['frage' => 'Welcher Verleihautomat passt zu wie vielen Courts?', 'antwort' => 'Für drei bis vier Courts reicht als Faustregel eine RentalBOX in Größe M mit 23 Fächern für 5.490 € netto. Die RentalBOX gibt es in den Größen S bis XXL und sie wächst mit deiner Anlage. Mit dem Regler im RentalBOX-Konfigurator oben auf dieser Seite siehst du, welche Größe zu deiner Court-Anzahl passt. Kombinierbar ist sie mit der DualBOX Lift für Getränke, Snacks und Bälle.'],
     ['frage' => 'Kann ich einen Automaten finanzieren?', 'antwort' => 'Ja, du kannst kaufen, leasen oder im Mietkauf finanzieren. Leasing startet bei 109 € im Monat, der Leasinggeber bleibt Eigentümer. Im Mietkauf ab 104 € im Monat bist du ab dem ersten Tag wirtschaftlicher Eigentümer. Beispiel: 48 Monate Laufzeit, 20 % Schlussrate, Bonität vorausgesetzt. Steuerliche und bilanzielle Fragen klärst du bitte immer mit deinem Steuerberater.'],
     ['frage' => 'Was ist in der monatlichen Grundgebühr enthalten?', 'antwort' => 'Die Grundgebühr deckt Telemetrie, Fernwartung und Software-Updates ab. Damit verwaltest du deinen Automaten per App oder Display, auch aus der Ferne, und bekommst Updates automatisch. Wie hoch die Gebühr ist, hängt vom Modell ab. Bei unseren Automaten liegt sie zwischen 29 € und 59 € im Monat, manche Modelle haben keine.'],
@@ -50,7 +50,7 @@ tc_page_start([
       <p class="lead">Mit den Verleih- und Verkaufsautomaten von Padelbee gibt es Schlägerverleih, Bälle, Snacks und Getränke direkt am <a href="/courts">Court</a>, vollautomatisch, rund um die Uhr und ohne Personal. Du gewinnst Zusatzerlöse und mehr Zeit für deine <a href="/betreiberkonzept">Community</a>.</p>
       <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px"><a class="btn" href="#kontakt">Automaten anfragen</a><a class="btn ghost" href="#a-produkte">Produkte ansehen</a></div>
     </div>
-    <figure class="a-herofig"><img src="/media/automaten/sg12b.jpg" alt="Beleuchteter Schläger-Verleihautomat mit 12 Fächern neben einem Padel-Court" loading="lazy"><figcaption>Verleihautomat · 12 Fächer</figcaption></figure>
+    <figure class="a-herofig"><img src="/media/automaten/sg24-hero.jpg" alt="Beleuchteter Schläger-Verleihautomat Padel X2 mit 24 Fächern neben einem Padel-Court" width="732" height="1270" loading="lazy"><figcaption>Padel X2 · 24 Fächer</figcaption></figure>
   </div>
   <div class="inner" style="padding-block:0 40px">
     <div class="c-stats">
@@ -94,20 +94,20 @@ tc_page_start([
     </div>
     <div class="prods" id="prods">
       <article class="prod" id="padel-premium-12" data-cat="verleih">
-        <figure class="ph cut"><img src="/media/automaten/sportogo-x1.webp" alt="Sportogo Verleihautomat Padel Premium mit 12 beleuchteten Fächern und Touchscreen" width="441" height="640" loading="lazy"></figure>
-        <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 12 Fach</h3>
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x1.webp" alt="Sportogo Verleihautomat Padel X1 mit 12 beleuchteten Fächern und Touchscreen" width="441" height="640" loading="lazy"></figure>
+        <div class="pb"><div class="pk">Sportogo · Verleihautomat · 12 Fächer</div><h3 data-type>Padel X1</h3>
         <ul><li>45 × 54 × 194 cm, 75 kg, 230 V / LAN</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li><li>In Blau und Schwarz</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>12 Monate Garantie</li></ul></details>
         <div class="price"><b>4.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
       </article>
       <article class="prod" id="padel-premium-24" data-cat="verleih">
-        <figure class="ph cut"><img src="/media/automaten/sportogo-x2.webp" alt="Sportogo Verleihautomat Padel Premium mit 24 beleuchteten Fächern in zwei Reihen" width="341" height="640" loading="lazy"></figure>
-        <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 24 Fach</h3>
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x2.webp" alt="Sportogo Verleihautomat Padel X2 mit 24 beleuchteten Fächern in zwei Reihen" width="341" height="640" loading="lazy"></figure>
+        <div class="pb"><div class="pk">Sportogo · Verleihautomat · 24 Fächer</div><h3 data-type>Padel X2</h3>
         <ul><li>90 × 54 × 194 cm, 150 kg, 230 V / LAN</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li><li>In Blau und Schwarz</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>12 Monate Garantie</li></ul></details>
         <div class="price"><b>6.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
       </article>
       <article class="prod" id="padel-premium-36" data-cat="verleih">
-        <figure class="ph cut"><img src="/media/automaten/sportogo-x3.webp" alt="Sportogo Verleihautomat Padel Premium mit 36 beleuchteten Fächern in drei Reihen" width="577" height="640" loading="lazy"></figure>
-        <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 36 Fach</h3>
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x3.webp" alt="Sportogo Verleihautomat Padel X3 mit 36 beleuchteten Fächern in drei Reihen" width="577" height="640" loading="lazy"></figure>
+        <div class="pb"><div class="pk">Sportogo · Verleihautomat · 36 Fächer</div><h3 data-type>Padel X3</h3>
         <ul><li>135 × 54 × 194 cm, rund 225 kg, 230 V / LAN</li><li>Bis zu 108 Schläger</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>Modular erweiterbar, auch über 36 Fächer hinaus</li><li>12 Monate Garantie</li></ul></details>
         <div class="price"><b>8.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
       </article>
@@ -120,7 +120,7 @@ tc_page_start([
       <article class="prod" id="padel-ball-premium" data-cat="baelle">
         <figure class="ph art" aria-hidden="true"><svg viewBox="0 0 200 240" class="cans"><g class="can"><rect x="34" y="40" width="40" height="150" rx="6"/><circle cx="54" cy="70" r="13"/><circle cx="54" cy="110" r="13"/><circle cx="54" cy="150" r="13"/></g><g class="can" style="animation-delay:.25s"><rect x="80" y="40" width="40" height="150" rx="6"/><circle cx="100" cy="70" r="13"/><circle cx="100" cy="110" r="13"/><circle cx="100" cy="150" r="13"/></g><g class="can" style="animation-delay:.5s"><rect x="126" y="40" width="40" height="150" rx="6"/><circle cx="146" cy="70" r="13"/><circle cx="146" cy="110" r="13"/><circle cx="146" cy="150" r="13"/></g><text x="100" y="222" text-anchor="middle">BIS ZU 100 DOSEN</text></svg></figure>
         <div class="pb"><div class="pk">Sportogo · Ballautomat</div><h3 data-type>Padel Ball Premium</h3>
-        <ul><li>Bis zu 100 Balldosen, 3er und 4er</li><li>45 × 54 × 194 cm, 75 kg</li><li>Plexiglasfront, LED, bargeldlos</li><li>Modular kombinierbar mit Premium 12/24/36</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>12 Monate Garantie</li></ul></details>
+        <ul><li>Bis zu 100 Balldosen, 3er und 4er</li><li>45 × 54 × 194 cm, 75 kg</li><li>Plexiglasfront, LED, bargeldlos</li><li>Modular kombinierbar mit Padel X1/X2/X3</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>12 Monate Garantie</li></ul></details>
         <div class="price"><b>3.500 €</b><span>netto</span></div></div>
       </article>
       <article class="prod" id="rentalbox" data-cat="verleih">
