@@ -50,7 +50,7 @@ tc_page_start([
       <p class="lead">Mit den Verleih- und Verkaufsautomaten von Padelbee gibt es Schlägerverleih, Bälle, Snacks und Getränke direkt am <a href="/courts">Court</a>, vollautomatisch, rund um die Uhr und ohne Personal. Du gewinnst Zusatzerlöse und mehr Zeit für deine <a href="/betreiberkonzept">Community</a>.</p>
       <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px"><a class="btn" href="#kontakt">Automaten anfragen</a><a class="btn ghost" href="#a-produkte">Produkte ansehen</a></div>
     </div>
-    <figure class="a-herofig"><img src="/media/automaten/sg24-hero.jpg" alt="Beleuchteter Schläger-Verleihautomat Padel X2 mit 24 Fächern neben einem Padel-Court" width="732" height="1270" loading="lazy"><figcaption>Padel X2 · 24 Fächer</figcaption></figure>
+    <figure class="a-herofig cut"><img src="/media/automaten/sportogo-x2-hero.webp" alt="Sportogo Verleihautomat Padel X2 mit 24 beleuchteten Fächern in zwei Reihen" width="585" height="1100"><figcaption>Padel X2 · 24 Fächer</figcaption></figure>
   </div>
   <div class="inner" style="padding-block:0 40px">
     <div class="c-stats">
