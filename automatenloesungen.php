@@ -1,8 +1,9 @@
 <?php
 require __DIR__ . '/inc/tc/layout.php';
 $automaten = [
-    ['Padel Premium 12 Fach', 'Sportogo', '4950', '/media/automaten/sg12.jpg', 'padel-premium-12'],
-    ['Padel Premium 24 Fach', 'Sportogo', '6950', '/media/automaten/sg24.jpg', 'padel-premium-24'],
+    ['Padel Premium 12 Fach', 'Sportogo', '4490', '/media/automaten/sportogo-x1.webp', 'padel-premium-12'],
+    ['Padel Premium 24 Fach', 'Sportogo', '6490', '/media/automaten/sportogo-x2.webp', 'padel-premium-24'],
+    ['Padel Premium 36 Fach', 'Sportogo', '8490', '/media/automaten/sportogo-x3.webp', 'padel-premium-36'],
     ['RentalBOX S', 'Pure Vending', '5190', '/media/automaten/rentalbox.webp', 'rentalbox'],
     ['Racx IQ + Payx 8', 'Zuply', '8483', '/media/automaten/zuply_racx.jpg', 'racx-iq'],
     ['Padel Ball Premium', 'Sportogo', '3500', null, 'padel-ball-premium'],
@@ -14,7 +15,7 @@ $automaten = [
 ];
 $automatenFaq = [
     ['frage' => 'Wie funktioniert ein Schläger-Verleihautomat?', 'antwort' => 'Ein Verleihautomat gibt Schläger ohne Personal aus, in vier Schritten. Deine Spieler wählen am Touchscreen oder per App, bezahlen bargeldlos mit Karte, Apple Pay, Google Pay oder PayPal und hinterlegen eine Kaution. Dann öffnet sich das richtige Fach automatisch. Nach dem Spiel kommt der Schläger zurück ins Fach und die Kaution wird freigegeben. Details in <a href="/blog">Schläger leihen ohne Personal</a>.'],
-    ['frage' => 'Was kostet ein Padel-Automat?', 'antwort' => 'Unsere zehn Automaten kosten zwischen 3.500 € und 19.180 € netto. Der Ballautomat Padel Ball Premium startet bei 3.500 €, der Verleihautomat Padel Premium 12 bei 4.950 € plus 49 € Grundgebühr im Monat. Die RentalBOX gibt es ab 5.190 €. Bei einigen Modellen kommt eine monatliche Grundgebühr dazu. Alle Preise sind netto, Stand 10/2026.'],
+    ['frage' => 'Was kostet ein Padel-Automat?', 'antwort' => 'Unsere elf Automaten kosten zwischen 3.500 € und 19.180 € netto. Der Ballautomat Padel Ball Premium startet bei 3.500 €, der Verleihautomat Padel Premium 12 bei 4.490 € plus 49 € Grundgebühr im Monat. Die RentalBOX gibt es ab 5.190 €. Bei einigen Modellen kommt eine monatliche Grundgebühr dazu. Alle Preise sind netto, Stand 12/2026.'],
     ['frage' => 'Welcher Verleihautomat passt zu wie vielen Courts?', 'antwort' => 'Für drei bis vier Courts reicht als Faustregel eine RentalBOX in Größe M mit 23 Fächern für 5.490 € netto. Die RentalBOX gibt es in den Größen S bis XXL und sie wächst mit deiner Anlage. Mit dem Regler im RentalBOX-Konfigurator oben auf dieser Seite siehst du, welche Größe zu deiner Court-Anzahl passt. Kombinierbar ist sie mit der DualBOX Lift für Getränke, Snacks und Bälle.'],
     ['frage' => 'Kann ich einen Automaten finanzieren?', 'antwort' => 'Ja, du kannst kaufen, leasen oder im Mietkauf finanzieren. Leasing startet bei 109 € im Monat, der Leasinggeber bleibt Eigentümer. Im Mietkauf ab 104 € im Monat bist du ab dem ersten Tag wirtschaftlicher Eigentümer. Beispiel: 48 Monate Laufzeit, 20 % Schlussrate, Bonität vorausgesetzt. Steuerliche und bilanzielle Fragen klärst du bitte immer mit deinem Steuerberater.'],
     ['frage' => 'Was ist in der monatlichen Grundgebühr enthalten?', 'antwort' => 'Die Grundgebühr deckt Telemetrie, Fernwartung und Software-Updates ab. Damit verwaltest du deinen Automaten per App oder Display, auch aus der Ferne, und bekommst Updates automatisch. Wie hoch die Gebühr ist, hängt vom Modell ab. Bei unseren Automaten liegt sie zwischen 29 € und 59 € im Monat, manche Modelle haben keine.'],
@@ -55,7 +56,7 @@ tc_page_start([
     <div class="c-stats">
       <div><b>24/7</b><span>Verfügbar</span></div>
       <div><b data-count="100">100</b><span>% automatisiert</span></div>
-      <div><b data-count="10">10</b><span>Automaten im Portfolio</span></div>
+      <div><b data-count="11">11</b><span>Automaten im Portfolio</span></div>
       <div><b>104 €</b><span>ab, pro Monat im Mietkauf</span></div>
     </div>
   </div>
@@ -84,7 +85,7 @@ tc_page_start([
   <div class="inner">
     <p class="label" data-type>Produkte</p>
     <h2 class="reveal">Der richtige Automat für deine <span class="hl">Anlage.</span></h2>
-    <p class="lead">Zehn Padel-Automaten von drei Partnern, vom Schläger-Verleihautomaten bis zum gekühlten Snackautomaten. Filtere nach dem, was du anbieten willst.</p>
+    <p class="lead">Elf Padel-Automaten von drei Partnern, vom Schläger-Verleihautomaten bis zum gekühlten Snackautomaten. Filtere nach dem, was du anbieten willst.</p>
     <div class="filters" role="group" aria-label="Produkte filtern">
       <button type="button" class="fbtn" data-f="all" aria-pressed="true">Alle</button>
       <button type="button" class="fbtn" data-f="verleih" aria-pressed="false">Schlägerverleih</button>
@@ -93,16 +94,34 @@ tc_page_start([
     </div>
     <div class="prods" id="prods">
       <article class="prod" id="padel-premium-12" data-cat="verleih">
-        <figure class="ph photo"><img src="/media/automaten/sg12.jpg" alt="Verleihautomat Padel Premium mit 12 Fächern" loading="lazy"></figure>
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x1.webp" alt="Sportogo Verleihautomat Padel Premium mit 12 beleuchteten Fächern und Touchscreen" width="441" height="640" loading="lazy"></figure>
         <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 12 Fach</h3>
         <ul><li>45 × 54 × 194 cm, 75 kg, 230 V / LAN</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li><li>In Blau und Schwarz</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>12 Monate Garantie</li></ul></details>
-        <div class="price"><b>4.950 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
+        <div class="price"><b>4.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
       </article>
       <article class="prod" id="padel-premium-24" data-cat="verleih">
-        <figure class="ph photo"><img src="/media/automaten/sg24.jpg" alt="Zwei Verleihautomaten Padel Premium mit insgesamt 24 Fächern" loading="lazy"></figure>
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x2.webp" alt="Sportogo Verleihautomat Padel Premium mit 24 beleuchteten Fächern in zwei Reihen" width="341" height="640" loading="lazy"></figure>
         <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 24 Fach</h3>
         <ul><li>90 × 54 × 194 cm, 150 kg, 230 V / LAN</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li><li>In Blau und Schwarz</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>12 Monate Garantie</li></ul></details>
-        <div class="price"><b>6.950 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
+        <div class="price"><b>6.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
+      </article>
+      <article class="prod" id="padel-premium-36" data-cat="verleih">
+        <figure class="ph cut"><img src="/media/automaten/sportogo-x3.webp" alt="Sportogo Verleihautomat Padel Premium mit 36 beleuchteten Fächern in drei Reihen" width="577" height="640" loading="lazy"></figure>
+        <div class="pb"><div class="pk">Sportogo · Verleihautomat</div><h3 data-type>Padel Premium 36 Fach</h3>
+        <ul><li>135 × 54 × 194 cm, rund 225 kg, 230 V / LAN</li><li>Bis zu 108 Schläger</li><li>7" Touchscreen, Plexiglasfront, LED</li><li>Bargeldlos, Remote-Verwaltung</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Fachgröße innen 135 × 385 × 535 mm</li><li>Modular erweiterbar, auch über 36 Fächer hinaus</li><li>12 Monate Garantie</li></ul></details>
+        <div class="price"><b>8.490 €</b><span>+ 49 €/Monat Grundgebühr</span></div></div>
+      </article>
+      <article class="prod" id="racx-iq" data-cat="verleih">
+        <figure class="ph photo"><img src="/media/automaten/zuply_racx.jpg" alt="Zuply Racx IQ Verleihautomat mit Gewichtssensoren" loading="lazy"></figure>
+        <div class="pb"><div class="pk">Zuply · Premium · Indoor</div><h3 data-type>Racx IQ + Payx 8</h3>
+        <ul><li>Bis zu 50 Produkte, 10 pro Fach, bis 35 kg pro Fach</li><li>Gewichtssensoren für maximale Sicherheit</li><li>8" Touchscreen, QR-Code-Reader</li><li>Verleih plus Bälle und Zubehör</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Optional mit 4G-Router (680 €)</li><li>12 Monate Garantie</li></ul></details>
+        <div class="price"><b>8.483 €</b><span>+ 59 €/Monat Grundgebühr</span></div></div>
+      </article>
+      <article class="prod" id="padel-ball-premium" data-cat="baelle">
+        <figure class="ph art" aria-hidden="true"><svg viewBox="0 0 200 240" class="cans"><g class="can"><rect x="34" y="40" width="40" height="150" rx="6"/><circle cx="54" cy="70" r="13"/><circle cx="54" cy="110" r="13"/><circle cx="54" cy="150" r="13"/></g><g class="can" style="animation-delay:.25s"><rect x="80" y="40" width="40" height="150" rx="6"/><circle cx="100" cy="70" r="13"/><circle cx="100" cy="110" r="13"/><circle cx="100" cy="150" r="13"/></g><g class="can" style="animation-delay:.5s"><rect x="126" y="40" width="40" height="150" rx="6"/><circle cx="146" cy="70" r="13"/><circle cx="146" cy="110" r="13"/><circle cx="146" cy="150" r="13"/></g><text x="100" y="222" text-anchor="middle">BIS ZU 100 DOSEN</text></svg></figure>
+        <div class="pb"><div class="pk">Sportogo · Ballautomat</div><h3 data-type>Padel Ball Premium</h3>
+        <ul><li>Bis zu 100 Balldosen, 3er und 4er</li><li>45 × 54 × 194 cm, 75 kg</li><li>Plexiglasfront, LED, bargeldlos</li><li>Modular kombinierbar mit Premium 12/24/36</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>12 Monate Garantie</li></ul></details>
+        <div class="price"><b>3.500 €</b><span>netto</span></div></div>
       </article>
       <article class="prod" id="rentalbox" data-cat="verleih">
         <figure class="ph cut"><img src="/media/automaten/rentalbox.webp" alt="RentalBOX Schläger-Verleihautomat" loading="lazy"></figure>
@@ -128,18 +147,6 @@ tc_page_start([
         </div>
         <p class="fine" style="margin-top:16px">Varianten VS / VM / VL mit 15, 33 oder 51 Fächern für Tennis und Minigolf ab 5.690 €. Kombinierbar mit der DualBOX Lift für Getränke, Snacks und Bälle.</p>
       </div>
-      <article class="prod" id="racx-iq" data-cat="verleih">
-        <figure class="ph photo"><img src="/media/automaten/zuply_racx.jpg" alt="Zuply Racx IQ Verleihautomat mit Gewichtssensoren" loading="lazy"></figure>
-        <div class="pb"><div class="pk">Zuply · Premium · Indoor</div><h3 data-type>Racx IQ + Payx 8</h3>
-        <ul><li>Bis zu 50 Produkte, 10 pro Fach, bis 35 kg pro Fach</li><li>Gewichtssensoren für maximale Sicherheit</li><li>8" Touchscreen, QR-Code-Reader</li><li>Verleih plus Bälle und Zubehör</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>Optional mit 4G-Router (680 €)</li><li>12 Monate Garantie</li></ul></details>
-        <div class="price"><b>8.483 €</b><span>+ 59 €/Monat Grundgebühr</span></div></div>
-      </article>
-      <article class="prod" id="padel-ball-premium" data-cat="baelle">
-        <figure class="ph art" aria-hidden="true"><svg viewBox="0 0 200 240" class="cans"><g class="can"><rect x="34" y="40" width="40" height="150" rx="6"/><circle cx="54" cy="70" r="13"/><circle cx="54" cy="110" r="13"/><circle cx="54" cy="150" r="13"/></g><g class="can" style="animation-delay:.25s"><rect x="80" y="40" width="40" height="150" rx="6"/><circle cx="100" cy="70" r="13"/><circle cx="100" cy="110" r="13"/><circle cx="100" cy="150" r="13"/></g><g class="can" style="animation-delay:.5s"><rect x="126" y="40" width="40" height="150" rx="6"/><circle cx="146" cy="70" r="13"/><circle cx="146" cy="110" r="13"/><circle cx="146" cy="150" r="13"/></g><text x="100" y="222" text-anchor="middle">BIS ZU 100 DOSEN</text></svg></figure>
-        <div class="pb"><div class="pk">Sportogo · Ballautomat</div><h3 data-type>Padel Ball Premium</h3>
-        <ul><li>Bis zu 100 Balldosen, 3er und 4er</li><li>45 × 54 × 194 cm, 75 kg</li><li>Plexiglasfront, LED, bargeldlos</li><li>Modular kombinierbar mit Premium 12/24</li></ul><details class="pmore"><summary>Mehr Details</summary><ul><li>12 Monate Garantie</li></ul></details>
-        <div class="price"><b>3.500 €</b><span>netto</span></div></div>
-      </article>
       <article class="prod" id="sportsbox" data-cat="baelle">
         <figure class="ph cut"><img src="/media/automaten/sportsbox.webp" alt="SportsBOX Verkaufsautomat für Bälle und Zubehör" loading="lazy"></figure>
         <div class="pb"><div class="pk">Pure Vending · Sportautomat</div><h3 data-type>SportsBOX</h3>
@@ -172,7 +179,7 @@ tc_page_start([
       </article>
     </div>
     <p class="a-trust reveal">Automaten von uns stehen unter anderem in Memmingen, Straubing und Mainburg; mehr in unseren <a href="/referenzen">Referenzen</a>.</p>
-    <p class="fine" style="color:var(--muted)">Alle Preise netto. Pure Vending ab Lager Rietberg, zzgl. Fracht. Mietkauf-Beispiel: 48 Monate, 20 % Schlussrate, Bonität vorausgesetzt. Grundgebühren beinhalten Telemetrie, Fernwartung und Software-Updates. Stand 10/2026.</p>
+    <p class="fine" style="color:var(--muted)">Alle Preise netto. Pure Vending ab Lager Rietberg, zzgl. Fracht. Mietkauf-Beispiel: 48 Monate, 20 % Schlussrate, Bonität vorausgesetzt. Grundgebühren beinhalten Telemetrie, Fernwartung und Software-Updates. Stand 12/2026.</p>
   </div>
 </section>
 

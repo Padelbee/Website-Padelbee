@@ -93,7 +93,7 @@ tc_page_start([
           <tr><td>Elastische Tragschicht</td><td>2.000 bis 5.000 € pro Court extra</td><td>optional, schont Gelenke und Belag</td></tr>
           <tr><td>Halle</td><td>ab 280 €/m²</td><td>System (Polycarbonat oder ThermoRoof) und Größe</td></tr>
           <tr><td>Smart Access &amp; Light Control</td><td>2.000 € einmalig plus 49 bis 129 € im Monat</td><td>Anzahl der Courts</td></tr>
-          <tr><td>Verleihautomat</td><td>ab 4.950 € plus 49 € im Monat</td><td>Modell und Anzahl der Fächer</td></tr>
+          <tr><td>Verleihautomat</td><td>ab 4.490 € plus 49 € im Monat</td><td>Modell und Anzahl der Fächer</td></tr>
         </tbody>
       </table>
     </div>
