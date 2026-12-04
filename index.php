@@ -42,6 +42,7 @@ tc_page_start([
       <h1><span class="label h1-kicker" style="color:var(--white)" data-type>&gt; Padelbee · Padelanlagen · Projektentwicklung</span>Wir bauen<br><span class="cycle" id="cycle">Padel.</span></h1>
       <p class="lead">Padelbee ist Projektentwickler für Padel-, Pickleball- und Tennisanlagen in Deutschland, Österreich und der Schweiz. Du bekommst Beratung, Finanzierung, Planung, Bau und Betrieb aus einer Hand.</p>
       <div class="ctas"><a class="btn" href="#kontakt">Projekt anfragen</a><a class="btn ghost" href="/referenzen">50 Projekte ansehen</a></div>
+      <div class="ctas" style="margin-top:14px"><a class="btn ghost" href="/courts">Zu den Courts <span aria-hidden="true">→</span></a><a class="btn ghost" href="/automatenloesungen">Zu den Automaten <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
