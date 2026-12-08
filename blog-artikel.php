@@ -18,6 +18,9 @@ if (str_starts_with($reqPath, '/blog-artikel.php')) {
 
 require __DIR__ . '/inc/tc/layout.php';
 
+// Vor der ersten Ausgabe prüfen: cs_is_admin() startet bei vorhandenem Cookie eine Sitzung (Header).
+$isAdmin = cs_is_admin();
+
 $path = '/blog/' . $post['slug'];
 $title = (string) $post['titel'];
 $pageTitle = mb_strlen($title . ' · Padelbee') > 60 ? $title : $title . ' · Padelbee';
@@ -71,7 +74,7 @@ tc_page_start([
 <?= tc_blog_body_html((string) ($post['text'] ?? '')) ?>
 
     </div>
-    <div class="b-foot"><a class="btn" href="#kontakt">Projekt besprechen</a><a class="btn ghost-l" href="/blog">Alle Artikel</a><?php if (cs_is_admin()): ?><a class="btn ghost-l" href="/blog#blog/<?= tc_h($post['slug']) ?>">Bearbeiten</a><?php endif; ?></div>
+    <div class="b-foot"><a class="btn" href="#kontakt">Projekt besprechen</a><a class="btn ghost-l" href="/blog">Alle Artikel</a><?php if ($isAdmin): ?><a class="btn ghost-l" href="/blog#blog/<?= tc_h($post['slug']) ?>">Bearbeiten</a><?php endif; ?></div>
   </div>
 </article>
 

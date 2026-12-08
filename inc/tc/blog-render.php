@@ -77,7 +77,7 @@ function tc_blog_inline(string $text): string
         if (preg_match('/^\*\*[^*]+\*\*$/D', $part)) {
             $out .= '<strong>' . tc_blog_e(substr($part, 2, -2)) . '</strong>';
         } elseif (preg_match('/^\[([^\]]+)\]\(([^)\s]+)\)$/D', $part, $m)) {
-            if ($m[2][0] === '/' || $m[2][0] === '#') {
+            if (preg_match('~^(?:/(?![/\\\\])|#)~', $m[2])) { // nur interne Ziele, kein //host und kein /\\host
                 $out .= '<a href="' . tc_blog_e(tc_blog_href($m[2])) . '">' . tc_blog_e($m[1]) . '</a>';
             } else {
                 $out .= tc_blog_e($m[1]);

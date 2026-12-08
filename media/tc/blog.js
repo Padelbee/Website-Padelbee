@@ -8,7 +8,7 @@ const fmtDate=d=>{ if(!d) return ''; const x=new Date(d+'T12:00:00'); return isN
 const slugify=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'artikel';
 const readMin=t=>Math.max(1,Math.round(String(t||'').split(/\s+/).length/200));
 function inline(parent,text){ String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/).forEach(part=>{ if(/^\*\*[^*]+\*\*$/.test(part)) parent.appendChild(el('strong',null,part.slice(2,-2)));
-  else if(/^\[[^\]]+\]\([^)\s]+\)$/.test(part)){ const m=part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/); const a=el('a',null,m[1]); const h=m[2]; if(/^(\/|#)/.test(h)) a.href=h.replace(/^(?:\/blog)?#blog\//,'/blog/'); parent.appendChild(a); }
+  else if(/^\[[^\]]+\]\([^)\s]+\)$/.test(part)){ const m=part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/); const a=el('a',null,m[1]); const h=m[2]; if(/^(\/(?![\/\\])|#)/.test(h)) a.href=h.replace(/^(?:\/blog)?#blog\//,'/blog/'); parent.appendChild(a); }
   else if(part) parent.appendChild(document.createTextNode(part)); }); }
 function table(box,lines){ const rows=lines.filter(l=>!/^\s*\|?\s*:?-{2,}/.test(l)).map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
   const wrap=el('div','b-table'); const t=el('table'); rows.forEach((r,i)=>{ const tr=el('tr'); r.forEach((c,j)=>{ const td=el(i===0?'th':'td'); if(i>0&&rows[0][j]) td.dataset.label=rows[0][j]; inline(td,c); tr.appendChild(td); }); (i===0?(t.tHead||t.createTHead()):(t.tBodies[0]||t.createTBody())).appendChild(tr); }); wrap.appendChild(t); box.appendChild(wrap); }
