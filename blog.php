@@ -1,13 +1,13 @@
 <?php
 require __DIR__ . '/inc/tc/layout.php';
 require __DIR__ . '/inc/tc/content-store.php';
+require __DIR__ . '/inc/tc/blog-render.php';
 // DEV-1667: Artikel aus Martins Entwurf (the-court.com/blog, Stand 23.11.2026), 22 Beiträge in inc/tc/blog-data.json.
 // Angepasst für padelbee.de: "THE COURT" -> "Padelbee" (rechtlich "THE COURT GmbH"), Gedankenstriche -> Kommas,
 // Links auf padelbee.de-Seiten. Keine Texte der alten Website.
-// Artikel öffnen per #blog/<slug> wie die Referenzen. Eigene URLs je Artikel und Selbstverwaltung klärt Matthias.
-$blogPosts = array_map('cs_enrich', cs_load('blog'));
-$blogPosts = array_values(array_filter($blogPosts, fn($p) => !empty($p['live'])));
-usort($blogPosts, fn($a, $b) => strcmp($b['datum'] ?? '', $a['datum'] ?? ''));
+// DEV-1801: Jeder Live-Artikel hat eine eigene Seite /blog/<slug> (blog-artikel.php). Der Block #bArticle unten ist nur noch
+// die Vorschau für Entwürfe und die Bearbeitung für angemeldete Admins (#blog/<slug>).
+$blogPosts = tc_blog_posts();
 $blogDesc = 'Padel-Ratgeber von Padelbee: Kosten, Genehmigung, Court-Systeme, Hallen, Automaten und Betrieb. Praxiswissen aus über 50 Projekten für Vereine und Betreiber.';
 $blogSchema = tc_schema_blog('Padel-Wissen', $blogDesc);
 $blogSchema['blogPost'] = array_map(fn($p) => array_filter([
@@ -15,15 +15,13 @@ $blogSchema['blogPost'] = array_map(fn($p) => array_filter([
     'headline' => $p['titel'],
     'description' => $p['teaser'],
     'datePublished' => $p['datum'],
+    'dateModified' => tc_blog_modified($p),
     'author' => ['@type' => 'Person', 'name' => $p['autor']],
-    'url' => tc_url('/blog') . '#blog/' . $p['slug'],
+    'url' => tc_url('/blog/' . $p['slug']),
+    'mainEntityOfPage' => tc_url('/blog/' . $p['slug']),
     'image' => !empty($p['cover']['url']) ? tc_url($p['cover']['url']) : null,
 ]), $blogPosts);
-$blogMonths = ['', 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-$blogDate = function (string $d) use ($blogMonths): string {
-    $t = strtotime($d);
-    return $t ? (int) date('j', $t) . '. ' . $blogMonths[(int) date('n', $t)] . ' ' . date('Y', $t) : '';
-};
+$blogDate = 'tc_blog_date';
 tc_page_start([
     'path' => '/blog',
     'title' => 'Padel Blog: Kosten, Genehmigung und Courts · Padelbee',
@@ -52,7 +50,7 @@ tc_page_start([
     <div class="filters" role="group" aria-label="Artikel filtern" id="bFilters"></div>
     <div class="posts" id="posts">
 <?php foreach ($blogPosts as $i => $p): ?>
-      <a class="post<?= $i === 0 ? ' lead-post' : '' ?>" href="#blog/<?= tc_h($p['slug']) ?>">
+      <a class="post<?= $i === 0 ? ' lead-post' : '' ?>" href="/blog/<?= tc_h($p['slug']) ?>">
         <figure><?php if (!empty($p['cover']['url'])): ?><img src="<?= tc_h($p['cover']['url']) ?>" alt="<?= tc_h($p['titel']) ?>" loading="lazy"><?php endif; ?></figure>
         <div class="rb"><div class="pk"><?= tc_h(implode(' · ', array_filter([$p['kategorie'], $blogDate($p['datum'])]))) ?></div><h3><?= tc_h($p['titel']) ?></h3><p><?= tc_h($p['teaser']) ?></p><span class="more">Weiterlesen →</span></div>
       </a>

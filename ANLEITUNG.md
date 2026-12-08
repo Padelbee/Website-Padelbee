@@ -64,6 +64,10 @@ tc_page_start([
 - Bilder nach `media/uploads/` (WebP oder JPG, max. ca. 300 KB), immer mit `alt`-Text.
 - Ansprache: **du** (wie im Kundendesign).
 
+## Blog und Sitemap
+- Blogartikel haben eigene Adressen `/blog/<slug>` (Vorlage `blog-artikel.php`, Inhalte aus `inc/tc/blog-data.json`). Intern immer so verlinken, nie mit `#blog/`.
+- Die Sitemap (`/sitemap.xml`, `/sitemap.txt`) entsteht automatisch aus `sitemap.php`: feste Seitenliste plus alle Live-Artikel. Neue Seiten dort in `$pages` eintragen.
+
 ## SEO: das Wichtigste
 Die alte Seite steht bei Google gut. Deshalb:
 - Inhalte, Überschriften und Schlüsselwörter der alten Seite übernehmen (gerne neu formulieren, nichts Wichtiges weglassen). Die alten Seiten sind bis zum Livegang noch auf https://padelbee.de zu sehen, die Texte stehen außerdem in `lang/de.php` und in den alten PHP-Dateien (in `git show main:standortanalyse.php` usw.).

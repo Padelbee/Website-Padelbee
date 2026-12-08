@@ -8,7 +8,7 @@ const fmtDate=d=>{ if(!d) return ''; const x=new Date(d+'T12:00:00'); return isN
 const slugify=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'artikel';
 const readMin=t=>Math.max(1,Math.round(String(t||'').split(/\s+/).length/200));
 function inline(parent,text){ String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/).forEach(part=>{ if(/^\*\*[^*]+\*\*$/.test(part)) parent.appendChild(el('strong',null,part.slice(2,-2)));
-  else if(/^\[[^\]]+\]\([^)\s]+\)$/.test(part)){ const m=part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/); const a=el('a',null,m[1]); const h=m[2]; if(/^(\/|#)/.test(h)) a.href=h; parent.appendChild(a); }
+  else if(/^\[[^\]]+\]\([^)\s]+\)$/.test(part)){ const m=part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/); const a=el('a',null,m[1]); const h=m[2]; if(/^(\/|#)/.test(h)) a.href=h.replace(/^(?:\/blog)?#blog\//,'/blog/'); parent.appendChild(a); }
   else if(part) parent.appendChild(document.createTextNode(part)); }); }
 function table(box,lines){ const rows=lines.filter(l=>!/^\s*\|?\s*:?-{2,}/.test(l)).map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
   const wrap=el('div','b-table'); const t=el('table'); rows.forEach((r,i)=>{ const tr=el('tr'); r.forEach((c,j)=>{ const td=el(i===0?'th':'td'); if(i>0&&rows[0][j]) td.dataset.label=rows[0][j]; inline(td,c); tr.appendChild(td); }); (i===0?(t.tHead||t.createTHead()):(t.tBodies[0]||t.createTBody())).appendChild(tr); }); wrap.appendChild(t); box.appendChild(wrap); }
@@ -25,7 +25,7 @@ function render(){ const list=visible(), box=$('posts'); box.textContent='';
   ['all',...cats].forEach(c=>{ const b=el('button','fbtn',c==='all'?'Alle':c); b.type='button'; b.setAttribute('aria-pressed',c===filter); b.addEventListener('click',()=>{ filter=c; render(); }); fb.appendChild(b); });
   $('bEmpty').hidden=list.length>0;
   list.filter(p=>filter==='all'||p.kategorie===filter).forEach((p,i)=>{
-    const a=el('a','post'); a.href=window.BLOG_HREF?window.BLOG_HREF(p):('#blog/'+p.slug); a.style.animation=`pop .45s cubic-bezier(.16,1,.3,1) ${i*.05}s both`;
+    const a=el('a','post'); a.href=window.BLOG_HREF?window.BLOG_HREF(p):((p.live?'/blog/':'#blog/')+p.slug); a.style.animation=`pop .45s cubic-bezier(.16,1,.3,1) ${i*.05}s both`;
     if(i===0&&filter==='all') a.classList.add('lead-post');
     const f=el('figure'); if(p.cover){ const im=el('img'); im.src=src(p.cover); im.alt=p.titel; im.loading='lazy'; im.onerror=()=>im.remove(); f.appendChild(im); } else f.appendChild(el('div','noimg',p.kategorie||'Blog'));
     if(!p.live) f.appendChild(el('span','badge draft','Entwurf'));
@@ -38,7 +38,9 @@ function fill(){ const p=cur; $('baTitle').textContent=p.titel; $('baMeta').text
   $('baTeaser').textContent=p.teaser||''; $('baTeaser').hidden=!p.teaser;
   $('baCoverFig').hidden=!p.cover; if(p.cover){ $('baCover').src=src(p.cover); $('baCover').alt=p.titel; }
   renderBody($('baBody'),p.text); $('baEdit').hidden=!(canEdit&&assets); }
-window.openPost=slug=>{ const p=posts.find(x=>x.slug===slug&&(x.live||canEdit)); if(!p){ window._pendingPost=slug; return; }
+/* DEV-1801: Live-Artikel haben eigene Seiten /blog/<slug>; alte Hash-Links leiten Besucher dorthin, Admins behalten die Hash-Ansicht. */
+const liveStatic=slug=>!window.PB_ADMIN&&STATIC.some(x=>x.slug===slug&&x.live);
+window.openPost=slug=>{ if(liveStatic(slug)){ location.replace('/blog/'+encodeURIComponent(slug)); return; } const p=posts.find(x=>x.slug===slug&&(x.live||canEdit)); if(!p){ window._pendingPost=slug; return; }
   cur=p; fill(); $('bArticle').hidden=false; $('b-list-hero').hidden=true; $('b-liste').hidden=true; window.scrollTo(0,0);
   document.title=p.titel+' · Blog · Padelbee'; const d=document.querySelector('meta[name=description]'); if(d&&p.teaser) d.setAttribute('content',p.teaser); };
 window.closePost=()=>{ $('bArticle').hidden=true; $('b-list-hero').hidden=false; $('b-liste').hidden=false; cur=null; };

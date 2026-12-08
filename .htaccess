@@ -35,6 +35,12 @@ RewriteRule ^bauplanung\.php$ https://%{HTTP_HOST}/padel-court-bauen [R=301,L]
 
 RewriteRule ^courts$ /courts.php [L]
 RewriteRule ^referenzen$ /referenzen.php [L]
+# DEV-1801: Blogartikel mit eigener URL /blog/<slug>
+RewriteRule ^blog/([a-z0-9-]+)/$ https://%{HTTP_HOST}/blog/$1 [R=301,L]
+RewriteRule ^blog/([a-z0-9-]+)$ /blog-artikel.php?slug=$1 [L]
+# DEV-1801: Sitemap wird aus Seitenliste und Blogartikeln erzeugt
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^sitemap\.txt$ /sitemap.php?format=txt [L]
 RewriteRule ^blog$ /blog.php [L]
 RewriteRule ^faq$ /faq.php [L]
 RewriteRule ^impressum$ /impressum.php [L]

@@ -2,11 +2,12 @@
 """SEO-Regressionstest fuer padelbee.de (nur Standardbibliothek).
 
 Aufruf: python3 tests/seo_check.py [--base URL] [--only gruppe] [--skip-form]
-Gruppen: errors, form, redirects, pages, schema, sitemap, links
+Gruppen: errors, form, redirects, pages, schema, blog, sitemap, links
 Exit-Code 1, wenn mindestens eine Pruefung FAIL ist.
 """
 import argparse
 import json
+import os
 import sys
 import urllib.error
 import urllib.parse
@@ -31,6 +32,18 @@ REDIRECTS = [("/bauplanung", "/padel-court-bauen"), ("/bauplanung.php", "/padel-
              ("/hybrid-court.php", "/courts"), ("/index_alt.php", "/"),  # DEV-1800
              ("/events", "/events/"), ("/motions-racket-club", "/motions-racket-club/"),
              ("/halle.php", "/halle")]
+
+def load_blog_slugs():
+    """DEV-1801: Slugs der Live-Artikel aus inc/tc/blog-data.json (relativ zu dieser Datei)."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inc", "tc", "blog-data.json")
+    try:
+        with open(f, encoding="utf-8") as fh:
+            return [p["slug"] for p in json.load(fh) if p.get("live") and p.get("slug")]
+    except Exception:
+        return []
+
+
+BLOG_SLUGS = load_blog_slugs()
 PRODUCT = ["/standard-court", "/panorama-court", "/premier-court"]
 SERVICE = ["/motions-racket-club/", "/standortanalyse", "/padel-court-bauen", "/betreiberkonzept", "/powerplay",
            "/angebotsvergleich", "/sportplatzbau", "/halle"]
@@ -312,6 +325,60 @@ def group_schema(base, ctx):
             check("Service" in types, "JSON-LD Service %s" % path, "fehlt")
 
 
+def group_blog(base, ctx):
+    """DEV-1801: Blogartikel haben eigene Seiten /blog/<slug>."""
+    check(bool(BLOG_SLUGS), "Blogartikel in inc/tc/blog-data.json gefunden", "keine Live-Artikel gelesen")
+    titles = {}
+    for slug in BLOG_SLUGS:
+        path = "/blog/" + slug
+        st, h, body = fetch(base + path)
+        if not check(st == 200, "200 %s" % path, "Status %s" % st):
+            continue
+        p = Page()
+        try:
+            p.feed(text(body))
+        except Exception:
+            pass
+        t = (p.title or "").strip()
+        check(bool(t), "title %s" % path, "fehlt oder leer")
+        if t:
+            titles.setdefault(t, []).append(path)
+        d = (p.meta("name", "description") or "").strip()
+        check(50 <= len(d) <= 160, "meta description 50-160 Zeichen %s" % path, "Laenge %d" % len(d))
+        c = p.canonical()
+        check(c == CANON + path, "canonical %s" % path, "ist %r, erwartet %r" % (c, CANON + path))
+        check(p.h1 == 1, "genau eine h1 %s" % path, "gefunden: %d" % p.h1)
+        rb = (p.meta("name", "robots") or "").lower()
+        check("noindex" not in rb, "kein noindex %s" % path, "robots=%r" % rb)
+        found = []
+        for raw in p.jsonld:
+            try:
+                walk_types(json.loads(raw), found)
+            except Exception as e:
+                report("FAIL", "JSON-LD parsebar %s" % path, str(e))
+        posts = [n for t2, n in found if t2 == "BlogPosting"]
+        check(bool(posts), "JSON-LD BlogPosting %s" % path, "fehlt")
+        if posts:
+            need = ("headline", "datePublished", "author", "image", "mainEntityOfPage")
+            miss = [k for k in need if not posts[0].get(k)]
+            check(not miss, "BlogPosting vollstaendig %s" % path, "fehlend: %s" % miss)
+        check(any(t2 == "BreadcrumbList" for t2, _ in found), "JSON-LD BreadcrumbList %s" % path, "fehlt")
+        st2, h2, _ = fetch(base + path + "/")
+        loc = h2.get("Location", "") if h2 else ""
+        check(st2 == 301 and path_of(loc, base) == path, "301 %s/ -> %s" % (path, path),
+              "Status %s, Location %r" % (st2, loc))
+    dups = {t: ps for t, ps in titles.items() if len(ps) > 1}
+    check(not dups, "Artikel-title eindeutig", "; ".join("%r: %s" % (t, ", ".join(ps)) for t, ps in dups.items()))
+    st, h, body = fetch(base + "/blog/gibt-es-nicht")
+    check(st == 404, "404 fuer unbekannten Artikel /blog/gibt-es-nicht", "Status %s" % st)
+    st, h, body = fetch(base + "/blog")
+    html = text(body)
+    if check(st == 200, "200 /blog", "Status %s" % st):
+        for slug in BLOG_SLUGS:
+            check('href="/blog/%s"' % slug in html, "/blog verlinkt /blog/%s" % slug, "Link fehlt")
+        check('href="#blog/' not in html, "/blog ohne Hash-Links href=\"#blog/", "gefunden")
+
+
 def group_sitemap(base, ctx):
     st, h, body = fetch(base + "/sitemap.xml")
     if check(st == 200, "sitemap.xml 200", "Status %s" % st):
@@ -323,9 +390,9 @@ def group_sitemap(base, ctx):
             check(False, "sitemap.xml gueltiges XML", str(e))
             locs = None
         if locs is not None:
-            want = {CANON + p for p in PAGES}
+            want = {CANON + p for p in PAGES} | {CANON + "/blog/" + s for s in BLOG_SLUGS}
             got = set(locs)
-            check(got == want and len(locs) == len(got), "sitemap.xml enthaelt genau die Seiten",
+            check(got == want and len(locs) == len(got), "sitemap.xml enthaelt genau die Seiten und Blogartikel",
                   "fehlen: %s; zuviel: %s" % (sorted(want - got), sorted(got - want)))
             check(not any(b in l for l in locs for b in BAD_HOSTS), "sitemap.xml ohne www/the-court.com",
                   "gefunden")
@@ -374,7 +441,7 @@ def group_links(base, ctx):
 
 
 GROUPS = [("errors", group_errors), ("form", group_form), ("redirects", group_redirects),
-          ("pages", group_pages), ("schema", group_schema), ("sitemap", group_sitemap),
+          ("pages", group_pages), ("schema", group_schema), ("blog", group_blog), ("sitemap", group_sitemap),
           ("links", group_links)]
 
 
