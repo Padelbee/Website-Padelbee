@@ -581,3 +581,4 @@ span.sbr{display:block;height:4px}
 .dd-menu.dd-list{width:320px}
 .dd-menu.dd-list a.dd-s.on{color:var(--yellow)}
 .dd-menu.dd-list a.dd-all{margin-top:6px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;color:var(--yellow)}
+.dd-menu.dd-list a.dd-all{display:flex;align-items:center;gap:8px}
