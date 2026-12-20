@@ -25,7 +25,7 @@
 
 require_once __DIR__ . '/schema.php';
 
-const TC_ASSET_VERSION = 194;
+const TC_ASSET_VERSION = 195;
 
 // Tracking/Consent wie auf der bisherigen Seite (GA4, CCM19, HubSpot). Auf false setzen, um alles abzuschalten.
 const TC_TRACKING = true;
@@ -159,8 +159,17 @@ function tc_footer(bool $isStart): void
     $a = $isStart ? '' : '/';
     $menu = tc_menu();
     ?>
-<nav class="band foot-nav" aria-label="Seitenübersicht" style="background:var(--petrol)"><div class="foot-links"><a href="/">Start</a><a href="/courts">Padel-Courts</a><a href="/automatenloesungen">Verleih- &amp; Verkaufsautomaten</a><a href="/referenzen">Referenzen</a><a href="/blog">Blog</a><a href="<?= $a ?>#leistungen">Leistungen</a><a href="<?= $a ?>#projekte">Projektkarte</a><a href="<?= $a ?>#kontakt">Kontakt</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
-<div class="foot-links foot-links2"><?php foreach ($menu as $group): foreach ($group as $name => $href): ?><a href="<?= tc_h($href) ?>"><?= tc_h($name) ?></a><?php endforeach; endforeach; ?></div></nav>
+<nav class="band foot-nav" aria-label="Seitenübersicht" style="background:var(--petrol)"><div class="foot-cols">
+<?php
+    $cols = [
+        'Unternehmen' => $menu['unternehmen'] + ['Kontakt' => $a . '#kontakt', 'Impressum' => '/impressum', 'Datenschutz' => '/datenschutz'],
+        'Übersicht' => ['Start' => '/', 'Padel-Courts' => '/courts', 'Verleih- & Verkaufsautomaten' => '/automatenloesungen', 'Referenzen' => '/referenzen', 'Projektkarte' => $a . '#projekte', 'Leistungen' => $a . '#leistungen', 'Blog' => '/blog'],
+        'Leistungen' => $menu['leistungen'] + $menu['courts'],
+    ];
+    foreach ($cols as $title => $links): ?>
+  <div class="foot-col"><p class="foot-h"><?= tc_h($title) ?></p><ul><?php foreach ($links as $name => $href): ?><li><a href="<?= tc_h($href) ?>"><?= tc_h($name) ?></a></li><?php endforeach; ?></ul></div>
+<?php endforeach; ?>
+</div></nav>
 <footer class="foot band"><div class="row"><div><?= tc_logos() ?></div><div>&copy; <?= date('Y') ?> Padelbee</div><p class="b2b">Unser Angebot richtet sich ausschließlich an Unternehmen, Vereine und die öffentliche Hand.</p></div></footer>
 <?php
 }

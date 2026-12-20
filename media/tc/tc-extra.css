@@ -582,3 +582,11 @@ span.sbr{display:block;height:4px}
 .dd-menu.dd-list a.dd-s.on{color:var(--yellow)}
 .dd-menu.dd-list a.dd-all{margin-top:6px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;color:var(--yellow)}
 .dd-menu.dd-list a.dd-all{display:flex;align-items:center;gap:8px}
+
+/* Fußleiste in drei Spalten: Unternehmen, Übersicht, Leistungen */
+.foot-cols{max-width:1240px;margin:0 auto;padding:40px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.foot-h{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--yellow)}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot-col a{font-size:14px;color:var(--petrol-200);text-decoration:none}
+.foot-col a:hover,.foot-col a:focus-visible{color:var(--yellow)}
+@media (max-width:760px){.foot-cols{grid-template-columns:1fr 1fr;gap:28px 24px}.foot-col:last-child{grid-column:1/-1}}
