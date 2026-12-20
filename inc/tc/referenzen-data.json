@@ -924,10 +924,58 @@
   ],
   "live": true,
   "ort": "Straubing",
-  "text": "In einer Neubauhalle in Straubing entstehen für einen kommerziellen Betreiber drei Full-Panorama-Courts von 100% Padel.\nWir beraten vollumfänglich: bei den Courts, bei den Automatenlösungen und bei der Zutrittskontrolle.",
-  "titel": "Straubing",
-  "updated": 1795176611690,
+  "text": "In einer Neubauhalle in Straubing entstehen für einen kommerziellen Betreiber drei Full-Panorama-Courts von unserem Partner 100% Padel.\nWir beraten vollumfänglich: bei den Courts, bei den Automatenlösungen und bei der Zutrittskontrolle. Die Automaten kommen von Pure Vending.",
+  "titel": "Gäuboden Padel",
+  "updated": 1797777462965,
   "zielgruppe": "Kommerzieller Betreiber",
   "id": "u6q0p9stv2reg1ojtuht"
+ },
+ {
+  "bilder": [],
+  "land": "Deutschland",
+  "live": true,
+  "jahr": 2026,
+  "zielgruppe": "",
+  "leistungen": [
+   "Beratung",
+   "Digitalisierung"
+  ],
+  "kategorien": [
+   "Padel",
+   "Automaten"
+  ],
+  "courts": 6,
+  "created": 1797777462965,
+  "updated": 1797777462965,
+  "id": "64tdrkuqf7m6g2rwnpsc",
+  "hersteller": "100% Padel",
+  "ort": "Arnsberg-Neheim",
+  "titel": "Platin Padel Neheim",
+  "kurz": "4 Double und 2 Single Courts",
+  "text": "In Neheim hat Platin Padel vier Double und zwei Single Courts von unserem Partner 100% Padel realisiert.\nDie Automaten kommen von Pure Vending."
+ },
+ {
+  "bilder": [],
+  "land": "Deutschland",
+  "live": true,
+  "jahr": 2026,
+  "zielgruppe": "",
+  "leistungen": [
+   "Beratung",
+   "Digitalisierung"
+  ],
+  "kategorien": [
+   "Padel",
+   "Automaten"
+  ],
+  "courts": 4,
+  "created": 1797777462967,
+  "updated": 1797777462967,
+  "id": "6enp3zk839cxpkun72tw",
+  "hersteller": "Padel Concept",
+  "ort": "Neuenburg am Rhein",
+  "titel": "Parea Padel",
+  "kurz": "4 Double Courts",
+  "text": "In Neuenburg am Rhein hat Parea Padel vier Double Courts von unserem Partner Padel Concept realisiert.\nDie Automaten kommen von 100% Padel."
  }
 ]
