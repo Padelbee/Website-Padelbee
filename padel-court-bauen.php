@@ -123,7 +123,7 @@ tc_page_start([
         <p class="label" data-type>Fundament</p>
         <h2 class="reveal">Fest oder <span class="hl">mobil?</span></h2>
         <p class="lead">Die Wahl hängt vom Standort und von der Laufzeit deines Miet- oder Pachtvertrags ab. Beide Varianten liegen preislich in einem ähnlichen Rahmen.</p>
-        <div style="display:flex;gap:10px 28px;flex-wrap:wrap"><a class="more-link" href="/courts#c-fundament">Das richtige Fundament</a><a class="more-link" href="/referenzen#r-scheck">Aufbau im Scheck Club</a></div>
+        <div style="display:flex;gap:10px 28px;flex-wrap:wrap"><a class="more-link" href="/courts#c-fundament">Das richtige Fundament</a><a class="more-link" href="/referenzen">Unsere Referenzen</a></div>
       </div>
     </div>
   </div>

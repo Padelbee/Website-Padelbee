@@ -78,20 +78,6 @@ tc_page_start([
   </div>
 </section>
 
-<section class="band" id="r-scheck">
-  <div class="inner">
-    <p class="label" data-type>Festes Fundament</p>
-    <h2 class="reveal">Aufbau <span class="hl">Scheck Club München.</span></h2>
-    <p class="lead">Von der Bodenvorbereitung über die Betonplatte bis zum fertig montierten Court, dokumentiert an unserer eigenen Anlage. Mit 12 Padel-Courts ist der <a href="/team">Scheck Club</a> unsere Referenzanlage und eine der größten Deutschlands. So bauen wir auch dein <a href="/padel-court-bauen">Padel-Court-Fundament</a>.</p>
-    <div class="r-steps">
-      <figure class="reveal"><img src="/media/referenzen/scheck-aufbau-1.jpg" alt="Scheck Club München: Bodenvorbereitung für einen neuen Padel-Court in der Halle" loading="lazy"></figure>
-      <figure class="reveal"><img src="/media/referenzen/scheck-aufbau-2.jpg" alt="Scheck Club München: Schalung für die Betonplatte des Padel-Courts" loading="lazy"></figure>
-      <figure class="reveal"><img src="/media/referenzen/scheck-aufbau-3.jpg" alt="Scheck Club München: Detail der Schalung am Fundament" loading="lazy"></figure>
-      <figure class="reveal"><img src="/media/referenzen/scheck-aufbau-4.jpg" alt="Scheck Club München: fertig montierte Padel-Courts in der Halle" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="r-liste">
   <div class="inner">
     <div class="r-top">

@@ -101,7 +101,7 @@ tc_page_start([
     <h2 class="reveal">Turniere, Training und <span class="hl">Events.</span></h2>
     <p class="lead">Wir bringen Padel dorthin, wo Spieler, Vereine und Betreiber zusammenkommen.</p>
     <div class="cards c3 b-events">
-      <article class="card reveal"><div class="k">Turnierserie</div><h3 data-type>Rafa Nadal Padel Tour 2026</h3><p>Die Tour macht 2026 an drei Standorten in Deutschland Station, in München im <a href="/referenzen#r-scheck">Scheck Club</a>, in Düsseldorf bei Mitte Padel und in Berlin bei Padel Ludwigsfelde.</p></article>
+      <article class="card reveal"><div class="k">Turnierserie</div><h3 data-type>Rafa Nadal Padel Tour 2026</h3><p>Die Tour macht 2026 an drei Standorten in Deutschland Station, in München im <a href="/team">Scheck Club</a>, in Düsseldorf bei Mitte Padel und in Berlin bei Padel Ludwigsfelde.</p></article>
       <article class="card reveal"><div class="k">Format</div><h3 data-type>Best-of-Three-Challenge</h3><p>Im Rapid-Format gewinnt, wer zuerst 2 Punkte holt. Gespielt wird im K.&#8209;o.&#8209;System, das Gewinnerteam bekommt 1.000&nbsp;€ Preisgeld.</p></article>
       <article class="card reveal"><div class="k">Messen</div><h3 data-type>f.re.e und Active Connected</h3><p>Gemeinsam mit der MPM GmbH und Sports Connected bringen wir Racketsport auf die f.re.e München vom 10. bis 14.&nbsp;Februar&nbsp;2027. Auf der Active Connected leiten wir den Bereich Racketsports.</p></article>
     </div>
