@@ -117,11 +117,12 @@ function route(){ let h=decodeURIComponent(location.hash.slice(1)); let refId=nu
   closeMenus(); if(!window.STATIC_VIEW) setMeta(v);
   if(window.closeRef) window.closeRef(); if(window.closePost&&!postSlug&&!window.BLOG_OPEN) window.closePost(); if(postSlug&&window.openPost){ window.openPost(postSlug); return; } if(refId&&window.openRef){ if(changed) window.scrollTo(0,0); window.openRef(refId); return; }
   if(!t) window.scrollTo(0,0); else requestAnimationFrame(()=>t.scrollIntoView({behavior:changed?'instant':'smooth'})); }
-const ddEl=document.querySelector('.dd'), ddBtn=document.querySelector('.dd-btn'), burger=document.querySelector('.burger'), mnav=document.getElementById('mnav');
-function closeMenus(){ ddEl.classList.remove('open'); ddBtn.setAttribute('aria-expanded','false'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Menü öffnen'); mnav.hidden=true; }
-ddBtn.addEventListener('click',e=>{ e.stopPropagation(); const o=!ddEl.classList.contains('open'); ddEl.classList.toggle('open',o); ddBtn.setAttribute('aria-expanded',o); });
+const dds=[...document.querySelectorAll('.dd')], burger=document.querySelector('.burger'), mnav=document.getElementById('mnav');
+function closeDd(except){ dds.forEach(d=>{ if(d===except) return; d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }); }
+function closeMenus(){ closeDd(); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Menü öffnen'); mnav.hidden=true; }
+dds.forEach(d=>{ const b=d.querySelector('.dd-btn'); b.addEventListener('click',e=>{ e.stopPropagation(); const o=!d.classList.contains('open'); closeDd(d); d.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
 burger.addEventListener('click',()=>{ const o=mnav.hidden; mnav.hidden=!o; burger.setAttribute('aria-expanded',o); burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen'); });
-document.addEventListener('click',e=>{ if(!ddEl.contains(e.target)){ ddEl.classList.remove('open'); ddBtn.setAttribute('aria-expanded','false'); } });
+document.addEventListener('click',e=>{ if(!dds.some(d=>d.contains(e.target))) closeDd(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenus(); });
 document.querySelectorAll('.mnav a,.dd-menu a').forEach(a=>a.addEventListener('click',()=>{ if(a.getAttribute('href')===location.hash) route(); }));
 addEventListener('hashchange',route); route();

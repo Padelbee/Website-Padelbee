@@ -25,7 +25,7 @@
 
 require_once __DIR__ . '/schema.php';
 
-const TC_ASSET_VERSION = 192;
+const TC_ASSET_VERSION = 193;
 
 // Tracking/Consent wie auf der bisherigen Seite (GA4, CCM19, HubSpot). Auf false setzen, um alles abzuschalten.
 const TC_TRACKING = true;
@@ -105,22 +105,35 @@ function tc_header(bool $isStart): void
     <a class="brand" href="/" aria-label="Padelbee und The Court"><?= tc_logos() ?></a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="/" data-nav="start">Start</a>
+<?php
+    $slug = fn(string $href): string => preg_replace('/[^a-z0-9-]/i', '', trim($href, '/'));
+    $grpProdukte = implode(' ', array_merge(['courts', 'automaten', 'halle'], array_map($slug, array_values($menu['courts']))));
+    $grpLeistungen = implode(' ', array_map($slug, array_values($menu['leistungen'])));
+    $chev = '<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+?>
       <div class="dd">
-        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu" data-nav-group="courts automaten">Produkte <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu" data-nav-group="<?= tc_h($grpProdukte) ?>">Produkte <?= $chev ?></button>
         <div class="dd-menu mega" id="ddMenu">
           <a href="/courts" data-nav="courts"><span class="dd-k">Courts</span><b>Padel-Courts</b><small>Drei Varianten, fünf Hersteller, Fundamente</small></a>
           <a href="/halle"><span class="dd-k">Hallen</span><b>Hallenlösungen</b><small>Polycarbonat und ThermoRoof, ab 280 €/m²</small></a>
           <a href="/automatenloesungen" data-nav="automaten"><span class="dd-k">Automaten</span><b>Verleih &amp; Verkauf</b><small>Schläger, Bälle, Snacks und Getränke 24/7</small></a>
-<?php foreach (['leistungen' => 'Leistungen', 'courts' => 'Court-Varianten', 'unternehmen' => 'Unternehmen'] as $key => $label): ?>
-          <div class="dd-grp"><p class="dd-h"><?= tc_h($label) ?></p>
-<?php foreach ($menu[$key] as $name => $href): ?>
+          <div class="dd-grp dd-row"><p class="dd-h">Court-Varianten</p>
+<?php foreach ($menu['courts'] as $name => $href): ?>
             <a class="dd-s" href="<?= tc_h($href) ?>"><?= tc_h($name) ?></a>
 <?php endforeach; ?>
           </div>
-<?php endforeach; ?>
         </div>
       </div>
-      <a href="<?= $a ?>#leistungen">Leistungen</a><a href="/referenzen" data-nav="referenzen">Referenzen</a><a href="/events/" data-nav="events">Events</a><a href="/blog" data-nav="blog">Blog</a><a href="<?= $a ?>#kontakt">Kontakt</a>
+      <div class="dd">
+        <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddLeistungen" data-nav-group="<?= tc_h($grpLeistungen) ?>">Leistungen <?= $chev ?></button>
+        <div class="dd-menu dd-list" id="ddLeistungen">
+<?php foreach ($menu['leistungen'] as $name => $href): ?>
+          <a class="dd-s" href="<?= tc_h($href) ?>" data-nav="<?= tc_h($slug($href)) ?>"><?= tc_h($name) ?></a>
+<?php endforeach; ?>
+          <a class="dd-s dd-all" href="<?= $a ?>#leistungen">Alle Leistungen im Überblick <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a href="/referenzen" data-nav="referenzen">Referenzen</a><a href="/events/" data-nav="events">Events</a><a href="/blog" data-nav="blog">Blog</a><a href="<?= $a ?>#kontakt">Kontakt</a>
     </nav>
     <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     <a class="btn head-cta" href="<?= $a ?>#kontakt">Projekt anfragen</a>
@@ -129,13 +142,13 @@ function tc_header(bool $isStart): void
     <a href="/">Start</a>
     <p class="mnav-k">Produkte</p>
     <a href="/courts" class="sub">Padel-Courts</a><a href="/halle" class="sub">Hallenlösungen</a><a href="/automatenloesungen" class="sub">Automaten</a>
-<?php foreach (['leistungen' => 'Leistungen', 'courts' => 'Court-Varianten', 'unternehmen' => 'Unternehmen'] as $key => $label): ?>
+<?php foreach (['courts' => 'Court-Varianten', 'leistungen' => 'Leistungen'] as $key => $label): ?>
     <p class="mnav-k"><?= tc_h($label) ?></p>
     <?php foreach ($menu[$key] as $name => $href): ?><a href="<?= tc_h($href) ?>" class="sub"><?= tc_h($name) ?></a><?php endforeach; ?>
 
 <?php endforeach; ?>
     <p class="mnav-k">Mehr</p>
-    <a href="<?= $a ?>#leistungen">Leistungen</a><a href="/referenzen">Referenzen</a><a href="/events/">Events</a><a href="/blog">Blog</a><a href="<?= $a ?>#kontakt">Kontakt</a>
+    <a href="<?= $a ?>#leistungen">Alle Leistungen</a><a href="/referenzen">Referenzen</a><a href="/events/">Events</a><a href="/blog">Blog</a><a href="<?= $a ?>#kontakt">Kontakt</a>
   </nav>
 </header>
 <?php
